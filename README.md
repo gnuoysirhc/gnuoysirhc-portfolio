@@ -43,7 +43,7 @@ Starter images are placeholders. Replace them with the real files.
 ## Lightbox
 
 - Grid images: prev/next and arrow keys
-- Scroll gallery (`.gallery-scroll`): one full-window image at a time, pinned while scrolling, quick fade; click opens the zoom lightbox (200%, no prev/next); include `js/gallery-scroll.js` on that page
+- Scroll gallery (`.gallery-scroll`): one full-window image at a time, pinned while scrolling, with a longer overlapping crossfade and a stage background from the current image’s average color; subtle previous and next arrows sit at the bottom center while the stage is pinned and wrap through the same crossfade; click opens the zoom lightbox (200%, no prev/next); include `js/gallery-scroll.js` on that page
 - `.display`: full-width image (max-height 600px), lightbox without prev/next
 - `.borderless`: full window width, lightbox without prev/next
 - `.zoom`: lightbox at 200% of natural size, no prev/next

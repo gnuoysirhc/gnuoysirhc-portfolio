@@ -51,7 +51,9 @@ main {
 }
 
 .site-header {
-  padding: var(--header-space) 1.5rem;
+  max-width: none;
+  margin-inline: 0;
+  padding: var(--header-space) max(1.5rem, calc((100% - var(--container)) / 2 + 1.5rem));
   border-bottom: 1px solid var(--line);
 }
 
@@ -265,7 +267,8 @@ a.card-preview:hover :is(h1, h2, h3) {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   overflow: hidden;
-  background: var(--bg);
+  background: var(--gallery-bg, var(--bg));
+  transition: background-color 450ms ease-in-out;
 }
 
 .gallery-scroll img {
@@ -281,13 +284,50 @@ a.card-preview:hover :is(h1, h2, h3) {
   align-self: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease;
+  transition: opacity 450ms ease-in-out;
   cursor: zoom-in;
 }
 
 .gallery-scroll img.is-active {
   opacity: 1;
   pointer-events: auto;
+}
+
+.gallery-scroll__nav {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 2;
+  display: flex;
+  gap: 1.75rem;
+  transform: translateX(-50%);
+}
+
+.gallery-scroll__nav[hidden] {
+  display: none;
+}
+
+.gallery-scroll__nav button {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--gallery-arrow, var(--ink));
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.gallery-scroll__nav button:hover,
+.gallery-scroll__nav button:focus-visible {
+  opacity: 0.9;
+}
+
+.gallery-scroll__nav button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
 }
 
 .lightbox {
@@ -392,6 +432,7 @@ a.card-preview:hover :is(h1, h2, h3) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery-scroll__stage,
   .gallery-scroll img {
     transition: none;
   }
